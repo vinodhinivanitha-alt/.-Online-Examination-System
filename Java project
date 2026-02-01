@@ -1,0 +1,134 @@
+import java.util.*;
+
+// Question class class Question { private String question; private String[] options; private int correctOption; // 1-based index
+
+public Question(String question, String[] options, int correctOption) {
+    this.question = question;
+    this.options = options;
+    this.correctOption = correctOption;
+}
+
+public void displayQuestion() {
+    System.out.println(question);
+    for (int i = 0; i < options.length; i++) {
+        System.out.println((i + 1) + ". " + options[i]);
+    }
+}
+
+public boolean isCorrect(int answer) {
+    return answer == correctOption;
+}
+
+}
+
+// User class class User { private String username; private String password;
+
+public User(String username, String password) {
+    this.username = username;
+    this.password = password;
+}
+
+public String getUsername() {
+    return username;
+}
+
+public boolean validatePassword(String password) {
+    return this.password.equals(password);
+}
+
+}
+
+// Exam class class Exam { private List<Question> questions; private int score;
+
+public Exam() {
+    questions = new ArrayList<>();
+    score = 0;
+    loadQuestions();
+}
+
+private void loadQuestions() {
+    questions.add(new Question(
+            "Which language is platform independent?",
+            new String[]{"C", "C++", "Java", "Python"},
+            3));
+
+    questions.add(new Question(
+            "Which keyword is used to inherit a class in Java?",
+            new String[]{"this", "super", "extends", "implements"},
+            3));
+
+    questions.add(new Question(
+            "Which method is the entry point of Java program?",
+            new String[]{"start()", "run()", "main()", "init()"},
+            3));
+
+    questions.add(new Question(
+            "Which package is automatically imported in Java?",
+            new String[]{"java.io", "java.util", "java.lang", "java.net"},
+            3));
+
+    questions.add(new Question(
+            "Which of these is not OOP concept?",
+            new String[]{"Encapsulation", "Inheritance", "Compilation", "Polymorphism"},
+            3));
+}
+
+public void startExam(Scanner sc) {
+    System.out.println("\nExam Started... Answer carefully!\n");
+    int qNo = 1;
+
+    for (Question q : questions) {
+        System.out.println("Question " + qNo + ":");
+        q.displayQuestion();
+        System.out.print("Your answer (1-4): ");
+        int answer = sc.nextInt();
+
+        if (q.isCorrect(answer)) {
+            score++;
+        }
+        System.out.println();
+        qNo++;
+    }
+}
+
+public void showResult() {
+    System.out.println("Exam Finished!");
+    System.out.println("Your Score: " + score + " / " + questions.size());
+
+    double percentage = (score * 100.0) / questions.size();
+    System.out.println("Percentage: " + percentage + "%");
+
+    if (percentage >= 50) {
+        System.out.println("Result: PASS");
+    } else {
+        System.out.println("Result: FAIL");
+    }
+}
+
+}
+
+// Main class public class OnlineExaminationSystem { private static Map<String, User> users = new HashMap<>();
+
+public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+
+    // Predefined user
+    users.put("student", new User("student", "1234"));
+
+    System.out.println("=== Online Examination System ===");
+    System.out.print("Enter Username: ");
+    String username = sc.nextLine();
+
+    System.out.print("Enter Password: ");
+    String password = sc.nextLine();
+
+    User user = users.get(username);
+
+    if (user != null && user.validatePassword(password)) {
+        System.out.println("Login Successful! Welcome " + username);
+
+        Exam exam = new Exam();
+        exam.startExam(sc);
+        exam.showResult();
+    } else {
+        System.out.println("Invalid Username or Password
